@@ -51,11 +51,7 @@ final class Client
         if (! $this->websocketConnection instanceof WebsocketConnection) {
             $browser = Playwright::defaultBrowserType()->toPlaywrightName();
 
-            $launchOptions = json_encode([
-                'headless' => Playwright::isHeadless(),
-                'ignoreHTTPSErrors' => true,
-                'bypassCSP' => true,
-            ]);
+            $launchOptions = json_encode($this->getLaunchOptions());
 
             $this->websocketConnection = connect(
                 "ws://$url?browser=$browser&launch-options=$launchOptions",
@@ -110,6 +106,29 @@ final class Client
                 break;
             }
         }
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    public function getLaunchOptions(): array
+    {
+        return [
+            ...$this->getDefaultLaunchOptions(),
+            ...Playwright::getLaunchOptions(),
+        ];
+    }
+
+    /**
+     * @return array<bool>
+     */
+    public function getDefaultLaunchOptions(): array
+    {
+        return [
+            'headless' => Playwright::isHeadless(),
+            'ignoreHTTPSErrors' => true,
+            'bypassCSP' => true,
+        ];
     }
 
     /**

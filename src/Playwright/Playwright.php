@@ -25,6 +25,13 @@ final class Playwright
     private static bool $headless = true;
 
     /**
+     * Custom launch options
+     *
+     * @var array<int, string|array<int, string>>
+     */
+    private static array $launchOptions = [];
+
+    /**
      * Whether to debug assertions.
      */
     private static bool $shouldDebugAssertions = false;
@@ -90,6 +97,26 @@ final class Playwright
     public static function isHeadless(): bool
     {
         return self::$headless;
+    }
+
+    /**
+     * Set additional browser launch options
+     *
+     * @param  array<int, string|array<int, string>>  $args
+     */
+    public static function setLaunchOptions(array $args): void
+    {
+        self::$launchOptions = $args;
+    }
+
+    /**
+     * getter for $launchOptions
+     *
+     * @return array<int, string|array<int, string>>
+     */
+    public static function getLaunchOptions(): array
+    {
+        return self::$launchOptions;
     }
 
     /**
