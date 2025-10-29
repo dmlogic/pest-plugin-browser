@@ -7,7 +7,7 @@ use Pest\Browser\Playwright\Playwright;
 
 afterEach(fn () => Playwright::setLaunchOptions([]));
 
-describe('with the Playwright class', function () {
+describe('with the Playwright class', function (): void {
 
     test('the getter returns an empty array by default', function (): void {
         $response = Playwright::getLaunchOptions();
@@ -27,21 +27,21 @@ describe('with the Playwright class', function () {
     });
 });
 
-describe('with the Client class', function () {
+describe('with the Client class', function (): void {
 
-    beforeEach(fn () => $this->expectedDefaults = [
+    beforeEach(fn ():array => $this->expectedDefaults = [
         'headless' => true,
         'ignoreHTTPSErrors' => true,
         'bypassCSP' => true,
     ]);
 
-    test('the default values are as expected', function () {
+    test('the default values are as expected', function (): void {
         $client = new Client;
         expect($client->getDefaultLaunchOptions())->toBe($this->expectedDefaults);
         expect($client->getLaunchOptions())->toBe($this->expectedDefaults);
     });
 
-    it('custom options are included when set', function () {
+    it('custom options are included when set', function (): void {
         $additonal = [fake()->slug, fake()->slug()];
         Playwright::setLaunchOptions($additonal);
 
